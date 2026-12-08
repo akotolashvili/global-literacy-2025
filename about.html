@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>რა არის სწავლის სიღარიბე? — მეთოდოლოგია</title>
+
+<style>
+:root {
+  --bg:#0B1F3A;
+  --nav:#07162B;
+  --surface:#12294A;
+  --tint:#193560;
+  --border:#2A4872;
+  --accent:#6CC0F5;
+  --soft:#B5DEFF;
+  --text:#EAF2FC;
+  --muted:#B4C6DE;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Sans Georgian','Segoe UI',system-ui,sans-serif;
+  line-height:1.75;
+}
+
+strong {
+  color:var(--accent);
+}
+
+.navbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--nav);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner {
+  max-width:1220px;
+  margin:0 auto;
+  padding:14px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.brand {
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+}
+
+.brand span {
+  color:var(--accent);
+}
+
+.nav-menu {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.nav-menu a {
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.92rem;
+  padding:7px 14px;
+  border-radius:6px;
+  transition:background .3s, color .3s;
+}
+
+.nav-menu a:hover {
+  background:var(--tint);
+  color:var(--text);
+}
+
+.nav-menu a.active {
+  background:var(--accent);
+  color:var(--nav);
+}
+
+/* HEADER */
+
+.page-header {
+  text-align:center;
+  padding:110px 24px 130px;
+  background:
+    linear-gradient(rgba(11,31,58,.65), var(--bg)),
+    url('https://images.unsplash.com/photo-1497633762265-9d179a990aa6?auto=format&fit=crop&w=1600&q=80') center/cover;
+}
+
+.page-header-inner {
+  max-width:840px;
+  margin:0 auto;
+}
+
+.hero-tag {
+  display:inline-block;
+  color:var(--soft);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:5px 16px;
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+h1 {
+  font-size:clamp(1.9rem,5vw,2.6rem);
+  line-height:1.25;
+  margin-bottom:18px;
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+
+/* ARTICLE */
+
+.article-card {
+  position:relative;
+  width:calc(100% - 32px);
+  max-width:840px;
+  margin:-48px auto 70px;
+  padding:40px;
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 14px 34px rgba(3,10,22,.35);
+}
+
+.article-card > p {
+  margin-bottom:18px;
+}
+
+.article-card h2 {
+  color:var(--soft);
+  font-size:1.35rem;
+  margin:32px 0 12px;
+}
+
+/* INFO CARDS */
+
+.grid-2 {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  margin:22px 0;
+}
+
+.info-box {
+  background:var(--tint);
+  border-top:4px solid var(--accent);
+  border-radius:8px;
+  padding:22px;
+  transition:
+    transform .4s ease,
+    box-shadow .4s ease,
+    border-color .4s ease;
+}
+
+.info-box h3 {
+  font-size:1.05rem;
+  margin-bottom:8px;
+}
+
+.info-box p {
+  color:var(--muted);
+}
+
+/* CARD HOVER */
+
+.info-box:hover {
+  transform:translateY(-8px);
+  box-shadow:0 15px 30px rgba(0,0,0,.25);
+  border-color:var(--soft);
+}
+
+/* CALLOUT */
+
+.callout {
+  background:var(--tint);
+  border-left:5px solid var(--accent);
+  border-radius:8px;
+  padding:18px 22px;
+  margin:28px 0;
+}
+
+.back-link {
+  display:inline-block;
+  background:var(--accent);
+  color:var(--nav);
+  text-decoration:none;
+  font-weight:700;
+  padding:10px 18px;
+  border-radius:6px;
+  transition:transform .3s, background .3s;
+}
+
+.back-link:hover {
+  transform:translateY(-4px);
+  background:var(--soft);
+}
+
+/* SCROLLTELLING ANIMATIONS */
+
+/* ანიმაცია ჩაირთვება მხოლოდ JavaScript-ის არსებობისას */
+
+.js .reveal {
+  opacity:0;
+  transform:translateY(65px) scale(.96);
+  transition:
+    opacity .9s ease,
+    transform .9s cubic-bezier(.2,.7,.2,1);
+  will-change:opacity, transform;
+}
+
+.js .reveal.from-left {
+  transform:translateX(-75px) scale(.96);
+}
+
+.js .reveal.from-right {
+  transform:translateX(75px) scale(.96);
+}
+
+.js .reveal.is-visible {
+  opacity:1;
+  transform:translate(0,0) scale(1);
+}
+
+/* FOOTER */
+
+footer {
+  background:var(--nav);
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding:34px 24px;
+  text-align:center;
+  font-size:.92rem;
+}
+
+/* MOBILE */
+
+@media (max-width:700px) {
+  .grid-2 {
+    grid-template-columns:1fr;
+  }
+
+  .article-card {
+    padding:24px;
+  }
+
+  .js .reveal.from-left,
+  .js .reveal.from-right {
+    transform:translateY(45px);
+  }
+}
+
+/* მოძრაობის შემცირების პარამეტრი */
+
+@media (prefers-reduced-motion:reduce) {
+  .js .reveal {
+    opacity:1;
+    transform:none;
+    transition:none;
+  }
+
+  html {
+    scroll-behavior:auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-inner">
+
+  <a href="index.html" class="brand">
+    GLOBAL LITERACY <span>2025</span>
+  </a>
+
+  <div class="nav-menu">
+    <a href="index.html">მთავარი კვლევა</a>
+    <a href="about.html" class="active">რა არის სწავლის სიღარიბე?</a>
+    <a href="region.html">სუბ-საჰარული აფრიკა</a>
+  </div>
+
+</div>
+</nav>
+
+<header class="page-header">
+<div class="page-header-inner">
+
+  <span class="hero-tag">მეთოდოლოგია და განმარტება</span>
+
+  <h1>რა არის სწავლის სიღარიბე (Learning Poverty)?</h1>
+
+  <p>
+    მსოფლიო ბანკისა და UNESCO-ს სტატისტიკის ინსტიტუტის მიერ შემუშავებული გლობალური ინდიკატორი, რომელიც ზომავს არა მხოლოდ სკოლაში სიარულს, არამედ რეალურ ცოდნას.
+  </p>
+
+</div>
+</header>
+
+<main class="article-card">
+
+  <p>
+    <strong>სწავლის სიღარიბე</strong> ნიშნავს 10 წლამდე ასაკის ბავშვების წილს, რომლებსაც არ შეუძლიათ ასაკის შესაბამისი მარტივი ტექსტის წაკითხვა და გააზრება. ეს მაჩვენებელი აერთიანებს ორ მთავარ პრობლემას — სკოლის მიღმა დარჩენილ ბავშვებსა და სწავლის დაბალ ხარისხს საკლასო ოთახებში.
+  </p>
+
+  <h2 class="reveal">როგორ გამოითვლება მაჩვენებელი?</h2>
+
+  <p>
+    ინდიკატორი ორი ძირითადი კომპონენტისგან შედგება:
+  </p>
+
+  <div class="grid-2">
+
+    <div class="info-box reveal from-left">
+      <h3>1. სწავლის დეფიციტი სკოლაში</h3>
+      <p>
+        იმ მოსწავლეების წილი, რომლებიც დადიან დაწყებით სკოლაში, მაგრამ ვერ აღწევენ კითხვის მინიმალურ სტანდარტს.
+      </p>
+    </div>
+
+    <div class="info-box reveal from-right">
+      <h3>2. სკოლის მიღმა დარჩენა</h3>
+      <p>
+        დაწყებითი სასკოლო ასაკის ბავშვების წილი, რომლებიც საერთოდ არ დადიან სკოლაში (ითვლება, რომ მათ არ აქვთ წაკითხულის გააზრების უნარი).
+      </p>
+    </div>
+
+  </div>
+
+  <h2 class="reveal">რატომ არის 10 წელი გადამწყვეტი ზღვარი?</h2>
+
+  <p>
+    განათლების სპეციალისტების შეფასებით, 10 წელი (დაწყებითი საფეხურის დასასრული) გარდამტეხი ეტაპია: ამ ასაკამდე ბავშვი <strong>„კითხვას სწავლობს“</strong>, ხოლო 10 წლის შემდეგ მან უკვე <strong>„კითხვით უნდა ისწავლოს“</strong> ყველა სხვა საგანი — მათემატიკა, ბუნებისმეტყველება, ისტორია.
+  </p>
+
+  <div class="callout reveal">
+    <strong>მთავარი რისკი:</strong>
+    თუ ბავშვი 10 წლის ასაკში ვერ კითხულობს მარტივ ტექსტს, მას უჭირს სასკოლო პროგრამის ათვისება, იზრდება სკოლის მიტოვების რისკი და იზღუდება მისი მომავალი ეკონომიკური შესაძლებლობები.
+  </div>
+
+  <h2 class="reveal">მონაცემთა წყარო</h2>
+
+  <p>
+    საიტზე წარმოდგენილი ვიზუალიზაციები ეფუძნება მსოფლიო ბანკისა და UNESCO-ს (UIS) 2025 წლის გლობალურ მონაცემთა ბაზას, რომელიც 69 ქვეყნის სწავლის სიღარიბის მაჩვენებელს, უწიგნური ბავშვების აბსოლუტურ რაოდენობასა და ეკონომიკურ კლასიფიკაციას მოიცავს.
+  </p>
+
+  <a href="index.html" class="back-link reveal">
+    &larr; დაბრუნება მთავარ ვიზუალიზაციებზე
+  </a>
+
+</main>
+
+<footer>
+  <span>წყარო: World Bank & UNESCO Global Learning Poverty Dataset (2025)</span>
+</footer>
+
+<script>
+
+/* JavaScript Scrolltelling */
+
+document.documentElement.classList.add('js');
+
+const revealElements = document.querySelectorAll('.reveal');
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach((entry) => {
+
+    if (entry.isIntersecting) {
+
+      entry.target.classList.add('is-visible');
+
+      observer.unobserve(entry.target);
+
+    }
+
+  });
+
+}, {
+  threshold:0.15,
+  rootMargin:'0px 0px -50px 0px'
+});
+
+revealElements.forEach((element, index) => {
+
+  element.style.transitionDelay = `${(index % 2) * 150}ms`;
+
+  observer.observe(element);
+
+});
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>გლობალური წიგნიერების უხილავი კრიზისი (2025)</title>
+
+<style>
+:root {
+  --bg:#0B1F3A;
+  --nav:#07162B;
+  --surface:#12294A;
+  --tint:#193560;
+  --border:#2A4872;
+  --accent:#6CC0F5;
+  --soft:#B5DEFF;
+  --text:#EAF2FC;
+  --muted:#B4C6DE;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+html {
+  scroll-behavior:smooth;
+}
+
+body {
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Noto Sans Georgian','Segoe UI',system-ui,sans-serif;
+  line-height:1.75;
+  overflow-x:clip;
+}
+
+strong {
+  color:var(--accent);
+}
+
+.navbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  background:var(--nav);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner, .footer-inner {
+  max-width:1220px;
+  margin:0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:12px;
+}
+
+.nav-inner {
+  padding:14px 24px;
+}
+
+.brand {
+  color:var(--text);
+  text-decoration:none;
+  font-weight:800;
+}
+
+.brand span {
+  color:var(--accent);
+}
+
+.nav-menu {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.nav-menu a {
+  color:var(--muted);
+  text-decoration:none;
+  font-weight:600;
+  font-size:.92rem;
+  padding:7px 14px;
+  border-radius:6px;
+}
+
+.nav-menu a:hover {
+  background:var(--tint);
+  color:var(--text);
+}
+
+.nav-menu a.active {
+  background:var(--accent);
+  color:var(--nav);
+}
+
+/* მთავარი სათაურის ფოტო */
+.hero-header {
+  text-align:center;
+  padding:110px 24px 130px;
+  background:
+    linear-gradient(
+      rgba(11,31,58,.68),
+      rgba(11,31,58,.88)
+    ),
+    url('4.jpg') center 45% / cover no-repeat;
+}
+
+.hero-container {
+  max-width:840px;
+  margin:0 auto;
+}
+
+.hero-tag {
+  display:inline-block;
+  color:var(--soft);
+  border:1px solid var(--accent);
+  border-radius:20px;
+  padding:5px 16px;
+  font-size:.85rem;
+  font-weight:700;
+  margin-bottom:20px;
+}
+
+h1 {
+  font-size:clamp(1.9rem,5vw,2.9rem);
+  line-height:1.25;
+  margin-bottom:18px;
+  text-shadow:0 2px 14px rgba(0,0,0,.6);
+}
+
+.subtitle {
+  font-size:1.15rem;
+  max-width:690px;
+  margin:0 auto;
+}
+
+.intro-card, .card {
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:14px;
+  box-shadow:0 14px 34px rgba(3,10,22,.35);
+}
+
+.intro-card {
+  position:relative;
+  width:calc(100% - 32px);
+  max-width:840px;
+  margin:-48px auto 70px;
+  padding:40px;
+}
+
+.intro-card p {
+  margin-bottom:18px;
+}
+
+.methodology-strip {
+  background:var(--tint);
+  border-left:5px solid var(--accent);
+  border-radius:8px;
+  padding:18px 22px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+}
+
+.methodology-strip a {
+  background:var(--accent);
+  color:var(--nav);
+  text-decoration:none;
+  font-weight:700;
+  padding:10px 18px;
+  border-radius:6px;
+  white-space:nowrap;
+}
+
+.section-heading {
+  max-width:1240px;
+  margin:50px auto 26px;
+  padding:0 24px;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:14px;
+}
+
+.section-badge {
+  background:var(--tint);
+  color:var(--soft);
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:4px 12px;
+  font-size:.85rem;
+  font-weight:700;
+}
+
+.section-heading h2 {
+  font-size:1.45rem;
+}
+
+.scrolly-wrapper {
+  display:flex;
+  align-items:flex-start;
+  gap:36px;
+  max-width:1240px;
+  margin:0 auto 95px;
+  padding:0 24px;
+}
+
+.sticky-visual {
+  position:sticky;
+  top:90px;
+  width:64%;
+  min-height:78vh;
+  display:flex;
+  align-items:center;
+  background:#F4F8FD;
+  border:6px solid var(--tint);
+  border-radius:14px;
+  padding:16px;
+}
+
+.flourish-embed {
+  width:100%;
+}
+
+.scroll-cards {
+  width:36%;
+  padding:10vh 0 20vh;
+}
+
+.card {
+  padding:26px;
+  margin-bottom:52vh;
+  opacity:.55;
+  transition:opacity .3s, border-color .3s;
+}
+
+.card:last-child {
+  margin-bottom:6vh;
+}
+
+.card.active-card {
+  opacity:1;
+  border-color:var(--accent);
+}
+
+.card h3 {
+  color:var(--soft);
+  font-size:1.15rem;
+  margin-bottom:10px;
+}
+
+.code-pill {
+  font-family:monospace;
+  font-size:.82rem;
+  background:var(--nav);
+  border:1px solid var(--border);
+  border-radius:4px;
+  padding:2px 6px;
+  overflow-wrap:anywhere;
+}
+
+/* ნაწილი III — მოძრავი გრაფიკის სტილი */
+.income-chart-box {
+  width:100%;
+  padding:16px 20px;
+  color:#0B1F3A;
+}
+
+.chart-header {
+  border-bottom:2px solid #DCE7F5;
+  padding-bottom:14px;
+  margin-bottom:24px;
+}
+
+.chart-title {
+  font-size:1.3rem;
+  font-weight:800;
+  color:#0B1F3A;
+  margin-bottom:4px;
+}
+
+.chart-subtitle {
+  font-size:.9rem;
+  color:#4A607A;
+}
+
+.bar-group {
+  margin-bottom:22px;
+  transition:opacity .45s ease, transform .45s ease;
+}
+
+.bar-group.dimmed {
+  opacity:.3;
+}
+
+.bar-group.highlighted {
+  transform:scale(1.015);
+}
+
+.bar-meta {
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  margin-bottom:6px;
+  gap:12px;
+}
+
+.bar-label {
+  font-weight:700;
+  font-size:.98rem;
+  color:#0B1F3A;
+}
+
+.bar-label small {
+  display:block;
+  font-weight:400;
+  font-size:.82rem;
+  color:#526A85;
+}
+
+.bar-value {
+  font-size:1.3rem;
+  font-weight:800;
+  color:#0B1F3A;
+  font-variant-numeric:tabular-nums;
+}
+
+.bar-track {
+  width:100%;
+  height:24px;
+  background:#DCE7F5;
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.bar-fill {
+  height:100%;
+  width:0%;
+  border-radius:8px;
+  transition:width 1s cubic-bezier(.22, 1, .36, 1);
+}
+
+.fill-low { background:#D95D39; }
+.fill-lmid { background:#E09F3E; }
+.fill-umid { background:#193560; }
+.fill-high { background:#2E8BC0; }
+
+.chart-insight-banner {
+  margin-top:24px;
+  padding:16px 20px;
+  border-radius:10px;
+  background:#E5EFFA;
+  border-left:5px solid #193560;
+  display:flex;
+  align-items:center;
+  gap:16px;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .45s ease, transform .45s ease;
+}
+
+.chart-insight-banner.visible {
+  opacity:1;
+  transform:translateY(0);
+}
+
+.insight-stat {
+  font-size:1.65rem;
+  font-weight:800;
+  color:#D95D39;
+  white-space:nowrap;
+}
+
+.insight-text {
+  font-size:.92rem;
+  color:#0B1F3A;
+  font-weight:600;
+  line-height:1.45;
+}
+
+footer {
+  background:var(--nav);
+  color:var(--muted);
+  border-top:1px solid var(--border);
+  padding:34px 24px;
+  font-size:.92rem;
+}
+
+footer a {
+  color:var(--accent);
+  font-weight:700;
+  text-decoration:none;
+}
+
+@media (max-width:900px) {
+  .scrolly-wrapper {
+    flex-direction:column;
+  }
+
+  .sticky-visual {
+    position:static;
+    width:100%;
+    min-height:0;
+  }
+
+  .scroll-cards {
+    width:100%;
+    padding:0;
+  }
+
+  .card, .card:last-child {
+    margin-bottom:20px;
+    opacity:1;
+  }
+
+  .methodology-strip {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+
+  .methodology-strip a {
+    white-space:normal;
+  }
+
+  .chart-insight-banner {
+    flex-direction:column;
+    align-items:flex-start;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar">
+<div class="nav-inner">
+
+  <a href="index.html" class="brand">
+    GLOBAL LITERACY <span>2025</span>
+  </a>
+
+  <div class="nav-menu">
+    <a href="index.html" class="active">მთავარი კვლევა</a>
+    <a href="about.html">რა არის სწავლის სიღარიბე?</a>
+    <a href="region.html">სუბ-საჰარული აფრიკა</a>
+  </div>
+
+</div>
+</nav>
+
+<header class="hero-header">
+<div class="hero-container">
+
+  <span class="hero-tag">მონაცემთა ჟურნალისტიკა • 2025</span>
+
+  <h1>გლობალური წიგნიერების უხილავი კრიზისი</h1>
+
+  <p class="subtitle">
+    მსოფლიოს მასშტაბით 472 მილიონამდე 10 წლის ბავშვს მარტივი ტექსტის წაკითხვა და გააზრება არ შეუძლია
+  </p>
+
+</div>
+</header>
+
+<div class="intro-card">
+
+  <p>
+    სკოლაში სიარული ყოველთვის არ ნიშნავს სწავლას. მიუხედავად იმისა, რომ დაწყებით განათლებაზე ხელმისაწვდომობა ბოლო ათწლეულებში გაიზარდა, მილიონობით ბავშვი საკლასო ოთახებს საბაზისო წიგნიერების გარეშე ტოვებს.
+  </p>
+
+  <p>
+    მსოფლიო ბანკისა და UNESCO-ს მონაცემებზე დაყრდნობით, ეს ვიზუალური კვლევა 69 ქვეყნის 2025 წლის სურათს აერთიანებს. ჩვენ ვაჩვენებთ, როგორ ნაწილდება სწავლის სიღარიბე კონტინენტების მიხედვით და რომელი ქვეყნები დგანან ყველაზე მწვავე გამოწვევის წინაშე.
+  </p>
+
+  <div class="methodology-strip">
+    <span>გაიგეთ მეტი, როგორ იზომება სწავლის სიღარიბე და რატომ არის 10 წელი გადამწყვეტი</span>
+    <a href="about.html">განმარტების ნახვა &rarr;</a>
+  </div>
+
+</div>
+
+<div class="section-heading">
+  <span class="section-badge">ნაწილი I</span>
+  <h2>გლობალური სურათი: სად რჩებიან ბავშვები წიგნიერების მიღმა?</h2>
+</div>
+
+<section class="scrolly-wrapper">
+
+  <div class="sticky-visual">
+    <div class="flourish-embed flourish-map" data-src="visualisation/31183300">
+      <noscript>
+        <img src="https://public.flourish.studio/visualisation/31183300/thumbnail" width="100%" alt="map visualization">
+      </noscript>
+    </div>
+  </div>
+
+  <div class="scroll-cards">
+
+    <div class="card">
+      <h3>ეკონომიკური უთანასწორობა</h3>
+      <p>
+        რუკაზე ფილტრიდან <span class="code-pill">income_group</span>-ის არჩევისას მკვეთრად ჩანს კონტრასტი მაღალი და დაბალი შემოსავლის მქონე ქვეყნებს შორის. ღარიბ ეკონომიკებში საბაზისო წიგნიერების მიღწევა კვლავ მთავარ გამოწვევად რჩება.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>რეგიონული კონცენტრაცია</h3>
+      <p>
+        <span class="code-pill">region</span> ფილტრზე გადართვისას იკვეთება, რომ სწავლის სიღარიბე ყველაზე მწვავედ სუბ-საჰარულ აფრიკასა და სამხრეთ აზიაშია კონცენტრირებული, მაშინ როცა ევროპასა და ჩრდილოეთ ამერიკაში ეს მაჩვენებელი მინიმალურია.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>როცა 10-დან 8 ბავშვი ვერ კითხულობს</h3>
+      <p>
+        <span class="code-pill">learning_poverty_pct</span> მაჩვენებელი გვიჩვენებს პრობლემის სიმწვავეს ქვეყნის შიგნით. აფრიკის რიგ ქვეყნებში 10 წლის ბავშვების <strong>80%-ზე მეტი</strong> მარტივ ტექსტსაც ვერ იაზრებს.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>რეალური მასშტაბი მილიონებში</h3>
+      <p>
+        თუ ბავშვების აბსოლუტურ რაოდენობას შევხედავთ (<span class="code-pill">est_illiterate_children_millions</span>), მოსახლეობის სიდიდის გამო სამხრეთ აზია — განსაკუთრებით კი <strong>ინდოეთი (149 მილიონამდე ბავშვი)</strong> — მსოფლიო სტატისტიკაში დომინირებს.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-heading">
+  <span class="section-badge">ნაწილი II</span>
+  <h2>კრიზისის ეპიცენტრი: ტოპ 15 ქვეყანა</h2>
+</div>
+
+<section class="scrolly-wrapper">
+
+  <div class="sticky-visual">
+    <div class="flourish-embed flourish-hierarchy" data-src="visualisation/31185031">
+      <noscript>
+        <img src="https://public.flourish.studio/visualisation/31185031/thumbnail" width="100%" alt="hierarchy visualization">
+      </noscript>
+    </div>
+  </div>
+
+  <div class="scroll-cards">
+
+    <div class="card">
+      <h3>ერთი რეგიონის მძიმე ტვირთი</h3>
+      <p>
+        ბორბლის შიდა წრე აჩვენებს, რომ სწავლის სიღარიბის ყველაზე მაღალი მაჩვენებლის მქონე ტოპ 15 ქვეყნიდან <strong>11 სუბ-საჰარულ აფრიკაში</strong> მდებარეობს. დანარჩენი ოთხი კი სამხრეთ აზიაზე (ავღანეთი), ახლო აღმოსავლეთსა (იემენი, სირია) და ლათინურ ამერიკაზე (ჰაიტი) ნაწილდება.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>რეიტინგის სათავეში</h3>
+      <p>
+        სიის სათავეში არიან <strong>მალავი (86.1%)</strong> და <strong>ავღანეთი (85.6%)</strong>. მათ მოსდევს რუანდა (82.9%), უგანდა (82.7%) და გვინეა (80.3%) — ქვეყნები, სადაც ბავშვების აბსოლუტურ უმრავლესობას მარტივი ტექსტის გააზრება უჭირს.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>ციფრები სექტორებს მიღმა</h3>
+      <p>
+        მიუხედავად იმისა, რომ ტოპ 15-ის ბოლო პოზიციაზე <strong>ეთიოპია (71.6%)</strong> და <strong>კონგოს დემოკრატიული რესპუბლიკა (77.5%)</strong> არიან, სწორედ ამ ორ ქვეყანაზე მოდის ყველაზე მეტი უწიგნური ბავშვი ამ სიიდან — ჯამში <strong>40 მილიონზე მეტი</strong> მოზარდი.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- ნაწილი III: მოძრავი გრაფიკი -->
+<div class="section-heading">
+  <span class="section-badge">ნაწილი III</span>
+  <h2>ეკონომიკური უფსკრული: როგორ განსაზღვრავს შემოსავალი წიგნიერებას?</h2>
+</div>
+
+<section class="scrolly-wrapper">
+
+  <div class="sticky-visual">
+    <div class="income-chart-box">
+      <div class="chart-header">
+        <div class="chart-title">სწავლის სიღარიბე ეკონომიკური ჯგუფების მიხედვით</div>
+        <div class="chart-subtitle">10 წლის ბავშვების საშუალო წილი (%), რომლებსაც მარტივი ტექსტის გააზრება არ შეუძლიათ</div>
+      </div>
+
+      <div class="bar-group" id="row-low">
+        <div class="bar-meta">
+          <span class="bar-label">დაბალი შემოსავალი (Low Income) <small>მაგ: მალავი, ავღანეთი, უგანდა</small></span>
+          <span class="bar-value" id="val-low">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-low" id="bar-low"></div>
+        </div>
+      </div>
+
+      <div class="bar-group" id="row-lmid">
+        <div class="bar-meta">
+          <span class="bar-label">საშუალოზე დაბალი (Lower-Middle Income) <small>მაგ: ინდოეთი, ნიგერია, პაკისტანი</small></span>
+          <span class="bar-value" id="val-lmid">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-lmid" id="bar-lmid"></div>
+        </div>
+      </div>
+
+      <div class="bar-group" id="row-umid">
+        <div class="bar-meta">
+          <span class="bar-label">საშუალოზე მაღალი (Upper-Middle Income) <small>მაგ: საქართველო, ბრაზილია, თურქეთი</small></span>
+          <span class="bar-value" id="val-umid">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-umid" id="bar-umid"></div>
+        </div>
+      </div>
+
+      <div class="bar-group" id="row-high">
+        <div class="bar-meta">
+          <span class="bar-label">მაღალი შემოსავალი (High Income) <small>მაგ: გერმანია, იაპონია, აშშ</small></span>
+          <span class="bar-value" id="val-high">0%</span>
+        </div>
+        <div class="bar-track">
+          <div class="bar-fill fill-high" id="bar-high"></div>
+        </div>
+      </div>
+
+      <div class="chart-insight-banner" id="chart-banner">
+        <div class="insight-stat" id="banner-stat">80% vs 9%</div>
+        <div class="insight-text" id="banner-text">ღარიბ ქვეყანაში დაბადებულ ბავშვს თითქმის 9-ჯერ მეტი შანსი აქვს, 10 წლის ასაკში წერა-კითხვა ვერ ისწავლოს.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-cards">
+
+    <div class="card" data-chart-step="1">
+      <h3>მკაფიო ეკონომიკური კიბე</h3>
+      <p>
+        როდესაც ქვეყნებს მსოფლიო ბანკის ეკონომიკური კლასიფიკაციით ვაჯგუფებთ, იკვეთება პირდაპირი კანონზომიერება: რაც უფრო დაბალია ქვეყნის შემოსავალი, მით უფრო მაღალია სწავლის სიღარიბე.
+      </p>
+    </div>
+
+    <div class="card" data-chart-step="2">
+      <h3>9-ჯერადი უთანასწორობა</h3>
+      <p>
+        დაბალი შემოსავლის ქვეყნებში ბავშვების <strong>80%</strong> ვერ კითხულობს მარტივ ტექსტს, მაშინ როცა მაღალი შემოსავლის ქვეყნებში ეს მაჩვენებელი მხოლოდ <strong>9%-ია</strong> — სხვაობა <strong>71 პროცენტულ პუნქტს</strong> შეადგენს.
+      </p>
+    </div>
+
+    <div class="card" data-chart-step="3">
+      <h3>საშუალო შემოსავლის ზონა</h3>
+      <p>
+        <strong>Upper-Middle Income</strong> ჯგუფში (სადაც საქართველოც შედის) მაჩვენებელი საშუალოდ <strong>26%-მდე</strong> მცირდება, თუმცა ყოველი მეოთხე მოზარდისთვის წაკითხულის გააზრება კვლავ გამოწვევად რჩება.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+<div class="footer-inner">
+  <span>წყარო: World Bank & UNESCO Global Learning Poverty Dataset (2025)</span>
+  <a href="about.html">რა არის სწავლის სიღარიბე? &rarr;</a>
+</div>
+</footer>
+
+<script src="https://public.flourish.studio/resources/embed.js"></script>
+
+<script>
+function animateNumber(elementId, target, duration = 900) {
+  const el = document.getElementById(elementId);
+  const start = parseInt(el.textContent) || 0;
+  if (start === target) return;
+  const startTime = performance.now();
+
+  function update(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / duration, 1);
+    const ease = 1 - Math.pow(1 - progress, 3);
+    el.textContent = Math.round(start + (target - start) * ease) + '%';
+    if (progress < 1) requestAnimationFrame(update);
+  }
+  requestAnimationFrame(update);
+}
+
+function updateIncomeChart(step) {
+  const rowLow = document.getElementById('row-low');
+  const rowLmid = document.getElementById('row-lmid');
+  const rowUmid = document.getElementById('row-umid');
+  const rowHigh = document.getElementById('row-high');
+  const banner = document.getElementById('chart-banner');
+  const bannerStat = document.getElementById('banner-stat');
+  const bannerText = document.getElementById('banner-text');
+
+  document.getElementById('bar-low').style.width = '80%';
+  document.getElementById('bar-lmid').style.width = '56%';
+  document.getElementById('bar-umid').style.width = '26%';
+  document.getElementById('bar-high').style.width = '9%';
+
+  animateNumber('val-low', 80);
+  animateNumber('val-lmid', 56);
+  animateNumber('val-umid', 26);
+  animateNumber('val-high', 9);
+
+  [rowLow, rowLmid, rowUmid, rowHigh].forEach(r => r.classList.remove('dimmed', 'highlighted'));
+
+  if (step === '1') {
+    banner.classList.remove('visible');
+  } else if (step === '2') {
+    rowLmid.classList.add('dimmed');
+    rowUmid.classList.add('dimmed');
+    rowLow.classList.add('highlighted');
+    rowHigh.classList.add('highlighted');
+
+    bannerStat.textContent = '80% vs 9%';
+    bannerText.textContent = 'ღარიბ ქვეყანაში დაბადებულ ბავშვს თითქმის 9-ჯერ მეტი შანსი აქვს, 10 წლის ასაკში წერა-კითხვა ვერ ისწავლოს.';
+    banner.classList.add('visible');
+  } else if (step === '3') {
+    rowLow.classList.add('dimmed');
+    rowLmid.classList.add('dimmed');
+    rowHigh.classList.add('dimmed');
+    rowUmid.classList.add('highlighted');
+
+    bannerStat.textContent = '26%';
+    bannerText.textContent = 'საშუალოზე მაღალი შემოსავლის ჯგუფში (Upper-Middle Income) ყოველი მეოთხე ბავშვი კვლავ სწავლის სიღარიბეშია.';
+    banner.classList.add('visible');
+  }
+}
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    e.target.classList.toggle('active-card', e.isIntersecting);
+    if (e.isIntersecting) {
+      const step = e.target.getAttribute('data-chart-step');
+      if (step) updateIncomeChart(step);
+    }
+  });
+}, {
+  rootMargin: '-25% 0px -25% 0px',
+  threshold: 0.1
+});
+
+document.querySelectorAll('.card').forEach(c => observer.observe(c));
+</script>
+
+</body>
+</html>
